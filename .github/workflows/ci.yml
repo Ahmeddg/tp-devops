@@ -30,7 +30,7 @@ jobs:
         run: flake8 app/ tests/ --max-line-length=120
  
       - name: Tests unitaires et d'intégration
-        run: pytest tests/ -v --cov=app --cov-report=term-missing
+        run: python -m pytest tests/ -v --cov=app --cov-report=term-missing
  
   # ------------------------------------------------ job 2 : déploiement continu
   deploy:
