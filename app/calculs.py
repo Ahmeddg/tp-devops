@@ -21,3 +21,8 @@ def appliquer_remise(prix: float, pourcentage: float) -> float:
     if not 0 <= pourcentage <= 100:
         raise ValueError("La remise doit être comprise entre 0 et 100 %")
     return round(prix * (1 - pourcentage / 100), 2)
+
+
+def appliquer_remise_10_pourcent(prix: float) -> float:
+    """Applique une remise fixe de 10 %."""
+    return appliquer_remise(prix, 10)
