@@ -3,6 +3,7 @@
 
 import os
 import socket
+from typing import cast
 
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
@@ -35,7 +36,7 @@ def en_dict(p: Produit) -> dict:
         "id": p.id,
         "nom": p.nom,
         "prix_ht": p.prix_ht,
-        "prix_ttc": prix_ttc(p.prix_ht),
+        "prix_ttc": prix_ttc(cast(float, p.prix_ht)),
         "stock": p.stock
     }
 
